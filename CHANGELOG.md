@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `KokoroModel.forward(..., return_pred_dur=True)` also returns the predicted per-token durations (in 600-sample frames) the audio was rendered from, for exact phoneme and word timestamps.
 
+### Fixed
+
+- Select the voice style by phoneme count, as the reference pipeline does. `generate()` and `generate_stream()` counted the BOS/EOS pads, so `n` phonemes used style row `n + 1` instead of `n - 1`. Default output audio changes slightly, most for short inputs.
+
 ## [0.1.4] - 2026-10-15
 
 ### Fixed
